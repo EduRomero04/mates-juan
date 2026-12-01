@@ -7,11 +7,19 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   });
 }
 
+const SUBCATEGORIES = {
+  Mates: ['Camionero', 'Torpedo', 'Imperial', 'Tradicional', 'Otros'],
+  Bombillas: ['Pico de loro', 'Chata', 'Resorte', 'Acero / Otras'],
+  Materas: ['Canasta rígida', 'Bolso matero', 'Morral / Otras'],
+  Yerbas: ['Canarias', 'Baldo', 'Sara', 'Rei Verde', 'Tradicionales / Otras'],
+};
+
 const CATALOG = [
   {
     id: 'mate-imperial',
     name: 'Mate Imperial Guarda Pampa',
     category: 'Mates',
+    subcategory: 'Imperial',
     desc: 'Calabaza gruesa, cuero vacuno repujado y virola de alpaca',
     price: 48900,
     oldPrice: 57500,
@@ -20,6 +28,7 @@ const CATALOG = [
     id: 'mate-torpedo',
     name: 'Mate Torpedo Cuero Vacuno',
     category: 'Mates',
+    subcategory: 'Torpedo',
     desc: 'Vaqueta legítima marrón y virola de alpaca cincelada',
     price: 42500,
     oldPrice: 49900,
@@ -28,14 +37,43 @@ const CATALOG = [
     id: 'mate-camionero',
     name: 'Mate Camionero Uruguayo',
     category: 'Mates',
+    subcategory: 'Camionero',
     desc: 'Boca ancha en calabaza seleccionada y virola lisa de acero',
     price: 36900,
     oldPrice: 42000,
   },
   {
+    id: 'mate-tradicional-algarrobo',
+    name: 'Mate Tradicional de Algarrobo',
+    category: 'Mates',
+    subcategory: 'Tradicional',
+    desc: 'Madera de algarrobo torneada a mano con virola de acero inoxidable',
+    price: 28900,
+    oldPrice: 33500,
+  },
+  {
+    id: 'mate-criollo-calabaza',
+    name: 'Mate Porongo Tradicional',
+    category: 'Mates',
+    subcategory: 'Tradicional',
+    desc: 'Calabaza natural estacionada con base de cuero vacuno cosido a mano',
+    price: 31500,
+    oldPrice: 36000,
+  },
+  {
+    id: 'box-regalo',
+    name: 'Box de Regalo Matero Completo',
+    category: 'Mates',
+    subcategory: 'Otros',
+    desc: 'Estuche rígido satinado con mate, bombilla y termo 1 L',
+    price: 94900,
+    oldPrice: 112000,
+  },
+  {
     id: 'bombilla-pico-loro',
     name: 'Bombilla Pico de Loro Alpaca',
     category: 'Bombillas',
+    subcategory: 'Pico de loro',
     desc: 'Alpaca maciza con filtro cuchara y boquilla en bronce',
     price: 24900,
     oldPrice: 29500,
@@ -44,17 +82,55 @@ const CATALOG = [
     id: 'bombilla-chata-alpaca',
     name: 'Bombilla Chata Cincelada',
     category: 'Bombillas',
+    subcategory: 'Chata',
     desc: 'Alpaca artesanal desarmable para limpieza profunda',
     price: 21500,
     oldPrice: 25000,
   },
   {
+    id: 'bombilla-resorte-alpaca',
+    name: 'Bombilla Resorte Desarmable',
+    category: 'Bombillas',
+    subcategory: 'Resorte',
+    desc: 'Filtro resorte de alta circulación para molienda fina o con palo',
+    price: 18900,
+    oldPrice: 22000,
+  },
+  {
+    id: 'bombilla-acero-inoxidable',
+    name: 'Bombilla Clásica Acero Inoxidable',
+    category: 'Bombillas',
+    subcategory: 'Acero / Otras',
+    desc: 'Acero quirúrgico 304 pulido espejo, liviana y eterna',
+    price: 14500,
+    oldPrice: 17000,
+  },
+  {
     id: 'matera-canasta-cuero',
     name: 'Canasta Matera Rígida de Cuero',
     category: 'Materas',
+    subcategory: 'Canasta rígida',
     desc: 'Cuero vacuno legítimo con divisor interno y costura reforzada',
     price: 54000,
     oldPrice: 62000,
+  },
+  {
+    id: 'bolso-matero-cuero',
+    name: 'Bolso Matero Completo de Cuero',
+    category: 'Materas',
+    subcategory: 'Bolso matero',
+    desc: 'Cierre superior, correa regulable e interior forrado para termo de 1,2 L',
+    price: 64900,
+    oldPrice: 74000,
+  },
+  {
+    id: 'morral-matero-lona-cuero',
+    name: 'Morral Matero Lona Encerada y Vaqueta',
+    category: 'Materas',
+    subcategory: 'Morral / Otras',
+    desc: 'Lona impermeable con detalles en cuero vacuno y divisor acolchado',
+    price: 49500,
+    oldPrice: 57000,
   },
   {
     id: 'yerbera-cuero-despolvillador',
@@ -73,20 +149,49 @@ const CATALOG = [
     oldPrice: 66000,
   },
   {
-    id: 'yerba-uruguaya-1kg',
-    name: 'Yerba Molienda Uruguaya 1 kg',
+    id: 'yerba-canarias-1kg',
+    name: 'Yerba Canarias Tradicional 1 kg',
     category: 'Yerbas',
-    desc: 'Hoja fina despalada de estacionamiento natural y sabor intenso',
-    price: 11900,
-    oldPrice: 13500,
+    subcategory: 'Canarias',
+    desc: 'Molienda fina uruguaya sin palo, cuerpo intenso y espuma duradera',
+    price: 12900,
+    oldPrice: 14500,
   },
   {
-    id: 'box-regalo',
-    name: 'Box de Regalo Matero Completo',
-    category: 'Mates',
-    desc: 'Estuche rígido satinado con mate, bombilla y termo 1 L',
-    price: 94900,
-    oldPrice: 112000,
+    id: 'yerba-baldo-1kg',
+    name: 'Yerba Baldo Molienda Fina 1 kg',
+    category: 'Yerbas',
+    subcategory: 'Baldo',
+    desc: 'Blend suave de padrón uruguayo, secado parejo y rendimiento largo',
+    price: 12500,
+    oldPrice: 14200,
+  },
+  {
+    id: 'yerba-sara-1kg',
+    name: 'Yerba Sara Tradicional Roja 1 kg',
+    category: 'Yerbas',
+    subcategory: 'Sara',
+    desc: 'Estacionamiento natural, sabor equilibrado y baja acidez',
+    price: 11800,
+    oldPrice: 13400,
+  },
+  {
+    id: 'yerba-rei-verde-1kg',
+    name: 'Yerba Rei Verde Exportación 1 kg',
+    category: 'Yerbas',
+    subcategory: 'Rei Verde',
+    desc: 'Hoja seleccionada de molienda uruguaya con notas herbales frescas',
+    price: 12200,
+    oldPrice: 13900,
+  },
+  {
+    id: 'yerba-uruguaya-1kg',
+    name: 'Yerba Tradicional Estacionada 1 kg',
+    category: 'Yerbas',
+    subcategory: 'Tradicionales / Otras',
+    desc: 'Hoja seleccionada de estacionamiento natural en secadero tradicional',
+    price: 11900,
+    oldPrice: 13500,
   },
 ];
 
@@ -95,6 +200,7 @@ const formatARS = (amount) =>
 
 let cart = loadCart();
 let activeCategory = 'Todos';
+let activeSubcategory = 'Todas';
 let searchQuery = '';
 
 function loadCart() {
@@ -267,11 +373,17 @@ function renderSearchResults() {
   const matches = CATALOG.filter((product) => {
     const categoryOk = activeCategory === 'Todos' || product.category === activeCategory;
     if (!categoryOk) return false;
+
+    const subcategoryOk =
+      activeSubcategory === 'Todas' || product.subcategory === activeSubcategory;
+    if (!subcategoryOk) return false;
+
     if (!q) return true;
     return (
       product.name.toLowerCase().includes(q) ||
       product.desc.toLowerCase().includes(q) ||
-      product.category.toLowerCase().includes(q)
+      product.category.toLowerCase().includes(q) ||
+      (product.subcategory && product.subcategory.toLowerCase().includes(q))
     );
   });
 
@@ -296,7 +408,10 @@ function renderSearchResults() {
     title.textContent = product.name;
 
     const desc = document.createElement('p');
-    desc.textContent = `${product.category} · ${product.desc}`;
+    const rubric = product.subcategory
+      ? `${product.category} · ${product.subcategory}`
+      : product.category;
+    desc.textContent = `${rubric} — ${product.desc}`;
 
     info.append(title, desc);
 
@@ -323,11 +438,61 @@ function renderSearchResults() {
   });
 }
 
-function setActiveCategoryPill(category) {
+function updateSearchDialogHeading() {
+  const titleEl = document.getElementById('searchDialogTitle');
+  if (!titleEl) return;
+
+  if (activeCategory === 'Todos') {
+    titleEl.textContent = 'Buscar en Mates Juan';
+  } else if (activeSubcategory !== 'Todas') {
+    titleEl.textContent = `${activeCategory} · ${activeSubcategory}`;
+  } else {
+    titleEl.textContent = `Catálogo · ${activeCategory}`;
+  }
+}
+
+function renderSubcategoryPills() {
+  const container = document.getElementById('subcategoryPills');
+  if (!container) return;
+
+  const subcats = SUBCATEGORIES[activeCategory];
+  container.replaceChildren();
+
+  if (!subcats || subcats.length === 0) {
+    container.hidden = true;
+    return;
+  }
+
+  container.hidden = false;
+  const options = ['Todas', ...subcats];
+
+  options.forEach((subcat) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'subfilter-pill';
+    btn.classList.toggle('is-active', activeSubcategory === subcat);
+    btn.textContent = subcat === 'Todas' ? `Todas (${activeCategory})` : subcat;
+    btn.addEventListener('click', () => {
+      activeSubcategory = subcat;
+      updateSearchDialogHeading();
+      renderSubcategoryPills();
+      renderSearchResults();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function setActiveCategoryFilter(category, subcategory = 'Todas') {
   activeCategory = category;
+  const validSubcats = SUBCATEGORIES[category] || [];
+  activeSubcategory = validSubcats.includes(subcategory) ? subcategory : 'Todas';
+
   document.querySelectorAll('#categoryPills .filter-pill').forEach((pill) => {
     pill.classList.toggle('is-active', pill.dataset.pill === category);
   });
+
+  updateSearchDialogHeading();
+  renderSubcategoryPills();
   renderSearchResults();
 }
 
@@ -504,7 +669,8 @@ function initHeroCarousel() {
   startAutoplay();
 }
 
-function initMobileNavDrawer() {
+
+function initMobileNavDrawer(openCatalogModal) {
   const drawer = document.getElementById('mobileNavDrawer');
   const openBtn = document.getElementById('drawerOpenBtn');
   const closeBtn = document.getElementById('drawerCloseBtn');
@@ -514,7 +680,21 @@ function initMobileNavDrawer() {
   const sheet = drawer.querySelector('.nav-drawer__sheet');
   if (!scroller || !sheet) return;
 
+  const groups = Array.from(drawer.querySelectorAll('.nav-drawer__group'));
   let pendingAnchor = null;
+  let pendingCatalog = null;
+
+  function collapseGroups(except = null) {
+    groups.forEach((group) => {
+      if (group === except) return;
+      const btn = group.querySelector('.nav-drawer__subtrigger');
+      const list = group.querySelector('.nav-drawer__sublist');
+      if (btn && list) {
+        list.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
   async function openDrawer() {
     drawer.showModal();
@@ -542,12 +722,13 @@ function initMobileNavDrawer() {
       drawer.close();
     }
     openBtn.setAttribute('aria-expanded', 'false');
+    collapseGroups();
 
-    const drawerSubtrigger = document.getElementById('drawerProductsBtn');
-    const drawerSublist = document.getElementById('drawerProductsList');
-    if (drawerSubtrigger && drawerSublist) {
-      drawerSublist.hidden = true;
-      drawerSubtrigger.setAttribute('aria-expanded', 'false');
+    if (pendingCatalog) {
+      const { category, subcategory } = pendingCatalog;
+      pendingCatalog = null;
+      openCatalogModal(category, subcategory);
+      return;
     }
 
     if (pendingAnchor) {
@@ -597,18 +778,32 @@ function initMobileNavDrawer() {
     }
   });
 
-  const drawerSubtrigger = document.getElementById('drawerProductsBtn');
-  const drawerSublist = document.getElementById('drawerProductsList');
-  if (drawerSubtrigger && drawerSublist) {
-    drawerSubtrigger.addEventListener('click', () => {
-      const nextOpen = drawerSublist.hidden;
-      drawerSublist.hidden = !nextOpen;
-      drawerSubtrigger.setAttribute('aria-expanded', String(nextOpen));
+  groups.forEach((group) => {
+    const subtrigger = group.querySelector('.nav-drawer__subtrigger');
+    const sublist = group.querySelector('.nav-drawer__sublist');
+    if (!subtrigger || !sublist) return;
+
+    subtrigger.addEventListener('click', () => {
+      const willOpen = sublist.hidden;
+      collapseGroups(group);
+      sublist.hidden = !willOpen;
+      subtrigger.setAttribute('aria-expanded', String(willOpen));
     });
-  }
+  });
 
   drawer.querySelectorAll('[data-drawer-link]').forEach((link) => {
     link.addEventListener('click', (event) => {
+      const cat = link.getAttribute('data-open-category');
+      if (cat) {
+        event.preventDefault();
+        pendingCatalog = {
+          category: cat,
+          subcategory: link.getAttribute('data-open-subcategory') || 'Todas',
+        };
+        closeDrawer();
+        return;
+      }
+
       const href = link.getAttribute('href');
       if (href && href.startsWith('#')) {
         event.preventDefault();
@@ -619,104 +814,115 @@ function initMobileNavDrawer() {
   });
 }
 
-function initProductsDropdown() {
-  const dropdownItem = document.getElementById('productsNavDropdown');
-  const trigger = document.getElementById('productsDropdownBtn');
-  const menu = document.getElementById('productsDropdownMenu');
-  if (!dropdownItem || !trigger || !menu) return;
+function initCategoryDropdowns() {
+  const dropdownItems = document.querySelectorAll('.primary-nav .nav-dropdown');
+  if (dropdownItems.length === 0) return;
 
   const hoverMedia = window.matchMedia('(hover: hover)');
-  let isHoverPreview = false;
+  const needsExplicitAnchor =
+    typeof ToggleEvent === 'undefined' || !('source' in ToggleEvent.prototype);
+  const repositioners = [];
 
-  if (typeof ToggleEvent === 'undefined' || !('source' in ToggleEvent.prototype)) {
-    trigger.style.setProperty('anchor-name', '--products-nav-trigger');
-    menu.style.setProperty('position-anchor', '--products-nav-trigger');
-  }
+  dropdownItems.forEach((dropdownItem, index) => {
+    const trigger = dropdownItem.querySelector('.nav-dropdown__trigger');
+    const menu = dropdownItem.querySelector('.nav-dropdown__menu');
+    if (!trigger || !menu) return;
 
-  function positionMenuFallback() {
-    if (CSS.supports('position-area', 'block-end')) return;
-    const triggerRect = trigger.getBoundingClientRect();
-    const menuRect = menu.getBoundingClientRect();
-    const gap = 8;
-    let top = triggerRect.bottom + gap;
-    if (top + menuRect.height > window.innerHeight - 8 && triggerRect.top - gap - menuRect.height >= 8) {
-      top = triggerRect.top - gap - menuRect.height;
+    let isHoverPreview = false;
+
+    if (needsExplicitAnchor) {
+      const anchorName = `--nav-trigger-${index}`;
+      trigger.style.setProperty('anchor-name', anchorName);
+      menu.style.setProperty('position-anchor', anchorName);
     }
-    const maxLeft = Math.max(8, window.innerWidth - menuRect.width - 8);
-    const left = Math.max(8, Math.min(triggerRect.left, maxLeft));
-    menu.style.top = `${top}px`;
-    menu.style.left = `${left}px`;
-  }
 
-  function showMenu() {
-    if (typeof menu.showPopover === 'function') {
+    function positionMenuFallback() {
+      if (CSS.supports('position-area', 'block-end')) return;
+      const triggerRect = trigger.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const gap = 8;
+      let top = triggerRect.bottom + gap;
+      if (
+        top + menuRect.height > window.innerHeight - 8 &&
+        triggerRect.top - gap - menuRect.height >= 8
+      ) {
+        top = triggerRect.top - gap - menuRect.height;
+      }
+      const maxLeft = Math.max(8, window.innerWidth - menuRect.width - 8);
+      const left = Math.max(8, Math.min(triggerRect.left, maxLeft));
+      menu.style.top = `${top}px`;
+      menu.style.left = `${left}px`;
+    }
+
+    function showMenu() {
+      if (typeof menu.showPopover !== 'function') return;
       try {
         menu.showPopover({ source: trigger });
       } catch {
         menu.showPopover();
       }
     }
-  }
 
-  function hideMenu() {
-    if (typeof menu.hidePopover === 'function' && menu.matches(':popover-open')) {
-      menu.hidePopover();
+    function hideMenu() {
+      if (typeof menu.hidePopover === 'function' && menu.matches(':popover-open')) {
+        menu.hidePopover();
+      }
     }
-  }
 
-  menu.addEventListener('toggle', (event) => {
-    const isOpen = event.newState === 'open';
-    trigger.setAttribute('aria-expanded', String(isOpen));
-    if (isOpen) {
-      positionMenuFallback();
-    } else {
-      isHoverPreview = false;
-    }
-  });
+    menu.addEventListener('toggle', (event) => {
+      const isOpen = event.newState === 'open';
+      trigger.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        positionMenuFallback();
+      } else {
+        isHoverPreview = false;
+      }
+    });
 
-  dropdownItem.addEventListener('pointerenter', (event) => {
-    if (!hoverMedia.matches || event.pointerType === 'touch') return;
-    if (!menu.matches(':popover-open')) {
-      isHoverPreview = true;
-      showMenu();
-    }
-  });
+    dropdownItem.addEventListener('pointerenter', (event) => {
+      if (!hoverMedia.matches || event.pointerType === 'touch') return;
+      if (!menu.matches(':popover-open')) {
+        isHoverPreview = true;
+        showMenu();
+      }
+    });
 
-  dropdownItem.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'touch') return;
-    if (isHoverPreview && menu.matches(':popover-open')) {
-      isHoverPreview = false;
-      hideMenu();
-    }
-  });
+    dropdownItem.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      if (isHoverPreview && menu.matches(':popover-open')) {
+        isHoverPreview = false;
+        hideMenu();
+      }
+    });
 
-  trigger.addEventListener('click', (event) => {
-    if (isHoverPreview && menu.matches(':popover-open')) {
-      isHoverPreview = false;
-      event.preventDefault();
-    }
-  });
+    trigger.addEventListener('click', (event) => {
+      if (isHoverPreview && menu.matches(':popover-open')) {
+        isHoverPreview = false;
+        event.preventDefault();
+      }
+    });
 
-  dropdownItem.addEventListener('focusout', (event) => {
-    if (
-      event.relatedTarget &&
-      !dropdownItem.contains(event.relatedTarget) &&
-      menu.matches(':popover-open')
-    ) {
-      hideMenu();
-    }
-  });
+    dropdownItem.addEventListener('focusout', (event) => {
+      if (
+        event.relatedTarget &&
+        !dropdownItem.contains(event.relatedTarget) &&
+        menu.matches(':popover-open')
+      ) {
+        hideMenu();
+      }
+    });
 
-  menu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      hideMenu();
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', hideMenu);
+    });
+
+    repositioners.push(() => {
+      if (menu.matches(':popover-open')) positionMenuFallback();
     });
   });
 
   window.addEventListener('resize', () => {
-    if (menu.matches(':popover-open')) {
-      positionMenuFallback();
-    }
+    repositioners.forEach((fn) => fn());
   });
 }
 
@@ -728,9 +934,17 @@ function initApp() {
   attachDialogLightDismissFallback(searchDialog);
   attachDialogLightDismissFallback(cartDialog);
 
+  function openCatalogModal(category = 'Todos', subcategory = 'Todas') {
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
+    setActiveCategoryFilter(category, subcategory);
+    if (searchDialog && !searchDialog.open) {
+      searchDialog.showModal();
+    }
+  }
+
   document.getElementById('openSearchBtn')?.addEventListener('click', () => {
-    setActiveCategoryPill('Todos');
-    searchDialog?.showModal();
+    openCatalogModal('Todos', 'Todas');
     searchInput?.focus();
   });
 
@@ -747,26 +961,25 @@ function initApp() {
 
   document.querySelectorAll('[data-add-to-cart]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-add-to-cart');
-      addToCart(id);
+      addToCart(btn.getAttribute('data-add-to-cart'));
       cartDialog?.showModal();
     });
   });
 
   document.querySelectorAll('[data-open-category]').forEach((link) => {
+    if (link.hasAttribute('data-drawer-link')) return;
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      const cat = link.getAttribute('data-open-category') || 'Todos';
-      searchQuery = '';
-      if (searchInput) searchInput.value = '';
-      setActiveCategoryPill(cat);
-      searchDialog?.showModal();
+      openCatalogModal(
+        link.getAttribute('data-open-category') || 'Todos',
+        link.getAttribute('data-open-subcategory') || 'Todas'
+      );
     });
   });
 
   document.querySelectorAll('#categoryPills .filter-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
-      setActiveCategoryPill(pill.dataset.pill || 'Todos');
+      setActiveCategoryFilter(pill.dataset.pill || 'Todos', 'Todas');
     });
   });
 
@@ -776,10 +989,10 @@ function initApp() {
   });
 
   renderCart();
-  renderSearchResults();
+  setActiveCategoryFilter('Todos', 'Todas');
   initHeroCarousel();
-  initMobileNavDrawer();
-  initProductsDropdown();
+  initMobileNavDrawer(openCatalogModal);
+  initCategoryDropdowns();
 }
 
 if (document.readyState === 'loading') {

@@ -44,29 +44,130 @@
 
       <nav class="primary-nav" aria-label="Navegación principal">
         <ul class="primary-nav__list">
-          <li class="nav-dropdown" id="productsNavDropdown">
+          <li class="nav-dropdown">
             <button
               type="button"
               class="nav-dropdown__trigger"
-              id="productsDropdownBtn"
               aria-expanded="false"
-              aria-controls="productsDropdownMenu"
-              popovertarget="productsDropdownMenu"
+              aria-controls="navMenuMates"
+              popovertarget="navMenuMates"
             >
-              <span>Productos</span>
+              <span>Mates</span>
               <svg class="nav-dropdown__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <ul id="productsDropdownMenu" class="nav-dropdown__menu" popover="auto">
-              <li><a href="#cat-mates" data-category-filter="Mates">Mates</a></li>
-              <li><a href="#cat-bombillas" data-category-filter="Bombillas">Bombillas</a></li>
-              <li><a href="#cat-materas" data-category-filter="Materas">Materas</a></li>
-              <li><a href="#cat-yerberas" data-category-filter="Yerberas">Yerberas</a></li>
-              <li><a href="#cat-termos" data-category-filter="Termos">Termos</a></li>
-              <li><a href="#cat-yerbas" data-category-filter="Yerbas">Yerbas</a></li>
+            <ul id="navMenuMates" class="nav-dropdown__menu" popover="auto">
+              <li><a href="#cat-mates" data-open-category="Mates" data-open-subcategory="Camionero">Camionero</a></li>
+              <li><a href="#cat-mates" data-open-category="Mates" data-open-subcategory="Torpedo">Torpedo</a></li>
+              <li><a href="#cat-mates" data-open-category="Mates" data-open-subcategory="Imperial">Imperial</a></li>
+              <li><a href="#cat-mates" data-open-category="Mates" data-open-subcategory="Tradicional">Tradicional</a></li>
+              <li><a href="#cat-mates" data-open-category="Mates" data-open-subcategory="Otros">Otros</a></li>
+              <li class="nav-dropdown__footer">
+                <a href="#cat-mates" class="nav-dropdown__all" data-open-category="Mates">
+                  <span>Ver todo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+              </li>
             </ul>
           </li>
+
+          <li class="nav-dropdown">
+            <button
+              type="button"
+              class="nav-dropdown__trigger"
+              aria-expanded="false"
+              aria-controls="navMenuBombillas"
+              popovertarget="navMenuBombillas"
+            >
+              <span>Bombillas</span>
+              <svg class="nav-dropdown__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="navMenuBombillas" class="nav-dropdown__menu" popover="auto">
+              <li><a href="#cat-bombillas" data-open-category="Bombillas" data-open-subcategory="Pico de loro">Pico de loro</a></li>
+              <li><a href="#cat-bombillas" data-open-category="Bombillas" data-open-subcategory="Chata">Chata</a></li>
+              <li><a href="#cat-bombillas" data-open-category="Bombillas" data-open-subcategory="Resorte">Resorte</a></li>
+              <li><a href="#cat-bombillas" data-open-category="Bombillas" data-open-subcategory="Acero / Otras">Acero / Otras</a></li>
+              <li class="nav-dropdown__footer">
+                <a href="#cat-bombillas" class="nav-dropdown__all" data-open-category="Bombillas">
+                  <span>Ver todo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-dropdown">
+            <button
+              type="button"
+              class="nav-dropdown__trigger"
+              aria-expanded="false"
+              aria-controls="navMenuMateras"
+              popovertarget="navMenuMateras"
+            >
+              <span>Materas</span>
+              <svg class="nav-dropdown__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="navMenuMateras" class="nav-dropdown__menu" popover="auto">
+              <li><a href="#cat-materas" data-open-category="Materas" data-open-subcategory="Canasta rígida">Canasta rígida</a></li>
+              <li><a href="#cat-materas" data-open-category="Materas" data-open-subcategory="Bolso matero">Bolso matero</a></li>
+              <li><a href="#cat-materas" data-open-category="Materas" data-open-subcategory="Morral / Otras">Morral / Otras</a></li>
+              <li class="nav-dropdown__footer">
+                <a href="#cat-materas" class="nav-dropdown__all" data-open-category="Materas">
+                  <span>Ver todo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li><a href="#cat-yerberas" data-open-category="Yerberas">Yerberas</a></li>
+          <li><a href="#cat-termos" data-open-category="Termos">Termos</a></li>
+
+          <li class="nav-dropdown">
+            <button
+              type="button"
+              class="nav-dropdown__trigger"
+              aria-expanded="false"
+              aria-controls="navMenuYerbas"
+              popovertarget="navMenuYerbas"
+            >
+              <span>Yerbas</span>
+              <svg class="nav-dropdown__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="navMenuYerbas" class="nav-dropdown__menu" popover="auto">
+              <li><a href="#cat-yerbas" data-open-category="Yerbas" data-open-subcategory="Canarias">Canarias</a></li>
+              <li><a href="#cat-yerbas" data-open-category="Yerbas" data-open-subcategory="Baldo">Baldo</a></li>
+              <li><a href="#cat-yerbas" data-open-category="Yerbas" data-open-subcategory="Sara">Sara</a></li>
+              <li><a href="#cat-yerbas" data-open-category="Yerbas" data-open-subcategory="Rei Verde">Rei Verde</a></li>
+              <li><a href="#cat-yerbas" data-open-category="Yerbas" data-open-subcategory="Tradicionales / Otras">Tradicionales / Otras</a></li>
+              <li class="nav-dropdown__footer">
+                <a href="#cat-yerbas" class="nav-dropdown__all" data-open-category="Yerbas">
+                  <span>Ver todo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </li>
+
           <li><a href="#nosotros">Nosotros</a></li>
         </ul>
       </nav>
@@ -99,24 +200,90 @@
             <button
               type="button"
               class="nav-drawer__subtrigger"
-              id="drawerProductsBtn"
               aria-expanded="false"
-              aria-controls="drawerProductsList"
+              aria-controls="drawerSubMates"
             >
-              <span>Productos</span>
+              <span>Mates</span>
               <svg class="nav-dropdown__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <ul id="drawerProductsList" class="nav-drawer__sublist" hidden>
-              <li><a href="#cat-mates" data-drawer-link>Mates</a></li>
-              <li><a href="#cat-bombillas" data-drawer-link>Bombillas</a></li>
-              <li><a href="#cat-materas" data-drawer-link>Materas</a></li>
-              <li><a href="#cat-yerberas" data-drawer-link>Yerberas</a></li>
-              <li><a href="#cat-termos" data-drawer-link>Termos</a></li>
-              <li><a href="#cat-yerbas" data-drawer-link>Yerbas</a></li>
+            <ul id="drawerSubMates" class="nav-drawer__sublist" hidden>
+              <li><a href="#cat-mates" data-drawer-link data-open-category="Mates" data-open-subcategory="Camionero">Camionero</a></li>
+              <li><a href="#cat-mates" data-drawer-link data-open-category="Mates" data-open-subcategory="Torpedo">Torpedo</a></li>
+              <li><a href="#cat-mates" data-drawer-link data-open-category="Mates" data-open-subcategory="Imperial">Imperial</a></li>
+              <li><a href="#cat-mates" data-drawer-link data-open-category="Mates" data-open-subcategory="Tradicional">Tradicional</a></li>
+              <li><a href="#cat-mates" data-drawer-link data-open-category="Mates" data-open-subcategory="Otros">Otros</a></li>
+              <li><a href="#cat-mates" class="nav-drawer__suball" data-drawer-link data-open-category="Mates">Ver todo en Mates</a></li>
             </ul>
           </li>
+
+          <li class="nav-drawer__group">
+            <button
+              type="button"
+              class="nav-drawer__subtrigger"
+              aria-expanded="false"
+              aria-controls="drawerSubBombillas"
+            >
+              <span>Bombillas</span>
+              <svg class="nav-dropdown__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="drawerSubBombillas" class="nav-drawer__sublist" hidden>
+              <li><a href="#cat-bombillas" data-drawer-link data-open-category="Bombillas" data-open-subcategory="Pico de loro">Pico de loro</a></li>
+              <li><a href="#cat-bombillas" data-drawer-link data-open-category="Bombillas" data-open-subcategory="Chata">Chata</a></li>
+              <li><a href="#cat-bombillas" data-drawer-link data-open-category="Bombillas" data-open-subcategory="Resorte">Resorte</a></li>
+              <li><a href="#cat-bombillas" data-drawer-link data-open-category="Bombillas" data-open-subcategory="Acero / Otras">Acero / Otras</a></li>
+              <li><a href="#cat-bombillas" class="nav-drawer__suball" data-drawer-link data-open-category="Bombillas">Ver todo en Bombillas</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-drawer__group">
+            <button
+              type="button"
+              class="nav-drawer__subtrigger"
+              aria-expanded="false"
+              aria-controls="drawerSubMateras"
+            >
+              <span>Materas</span>
+              <svg class="nav-dropdown__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="drawerSubMateras" class="nav-drawer__sublist" hidden>
+              <li><a href="#cat-materas" data-drawer-link data-open-category="Materas" data-open-subcategory="Canasta rígida">Canasta rígida</a></li>
+              <li><a href="#cat-materas" data-drawer-link data-open-category="Materas" data-open-subcategory="Bolso matero">Bolso matero</a></li>
+              <li><a href="#cat-materas" data-drawer-link data-open-category="Materas" data-open-subcategory="Morral / Otras">Morral / Otras</a></li>
+              <li><a href="#cat-materas" class="nav-drawer__suball" data-drawer-link data-open-category="Materas">Ver todo en Materas</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#cat-yerberas" data-drawer-link data-open-category="Yerberas">Yerberas</a></li>
+          <li><a href="#cat-termos" data-drawer-link data-open-category="Termos">Termos</a></li>
+
+          <li class="nav-drawer__group">
+            <button
+              type="button"
+              class="nav-drawer__subtrigger"
+              aria-expanded="false"
+              aria-controls="drawerSubYerbas"
+            >
+              <span>Yerbas</span>
+              <svg class="nav-dropdown__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="drawerSubYerbas" class="nav-drawer__sublist" hidden>
+              <li><a href="#cat-yerbas" data-drawer-link data-open-category="Yerbas" data-open-subcategory="Canarias">Canarias</a></li>
+              <li><a href="#cat-yerbas" data-drawer-link data-open-category="Yerbas" data-open-subcategory="Baldo">Baldo</a></li>
+              <li><a href="#cat-yerbas" data-drawer-link data-open-category="Yerbas" data-open-subcategory="Sara">Sara</a></li>
+              <li><a href="#cat-yerbas" data-drawer-link data-open-category="Yerbas" data-open-subcategory="Rei Verde">Rei Verde</a></li>
+              <li><a href="#cat-yerbas" data-drawer-link data-open-category="Yerbas" data-open-subcategory="Tradicionales / Otras">Tradicionales / Otras</a></li>
+              <li><a href="#cat-yerbas" class="nav-drawer__suball" data-drawer-link data-open-category="Yerbas">Ver todo en Yerbas</a></li>
+            </ul>
+          </li>
+
           <li><a href="#mas-vendidos" data-drawer-link>Los más vendidos</a></li>
           <li><a href="#nosotros" data-drawer-link>Sobre nosotros</a></li>
           <li><a href="#contacto" data-drawer-link>Contacto y retiro</a></li>
@@ -730,6 +897,7 @@
           <button type="button" class="filter-pill" data-pill="Termos">Termos</button>
           <button type="button" class="filter-pill" data-pill="Yerbas">Yerbas</button>
         </div>
+        <div class="subfilter-pills" id="subcategoryPills" role="group" aria-label="Filtrar por subcategoría" hidden></div>
       </div>
 
       <div class="search-results" id="searchResults" aria-live="polite"></div>
