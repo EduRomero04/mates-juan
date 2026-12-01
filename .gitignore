@@ -1,0 +1,21 @@
+# Bocetos y recursos de trabajo
+bocetos/
+*.zip
+*.asta
+*.jfif
+
+# Configuración local de agentes y editores
+.agent/
+.impeccable/
+.vscode/
+.idea/
+
+# Dependencias y variables de entorno
+node_modules/
+.env
+.env.*
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini

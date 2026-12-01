@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mates Juan · Equipos materos, termos y yerbas</title>
+  <meta name="description" content="Mates de calabaza y cuero, bombillas de alpaca, termos, materas y yerbas seleccionadas para acompañarte en cada ronda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="site-header" id="inicio">
+    <div class="promo-bar" role="region" aria-label="Beneficios destacados">
+      <div class="promo-bar__inner">
+        <span>ENVÍO GRATIS DESDE $65.000</span>
+        <span class="promo-bar__dot promo-bar__hide-xs" aria-hidden="true">·</span>
+        <span class="promo-bar__hide-xs">HASTA 6 CUOTAS SIN INTERÉS</span>
+        <span class="promo-bar__dot" aria-hidden="true">·</span>
+        <span>15% OFF TRANSFERENCIA</span>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="header-start">
+        <button
+          type="button"
+          class="menu-toggle-btn"
+          id="drawerOpenBtn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="#inicio" class="brand-logo">MATES JUAN</a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <ul class="primary-nav__list">
+          <li class="nav-dropdown" id="productsNavDropdown">
+            <button
+              type="button"
+              class="nav-dropdown__trigger"
+              id="productsDropdownBtn"
+              aria-expanded="false"
+              aria-controls="productsDropdownMenu"
+              popovertarget="productsDropdownMenu"
+            >
+              <span>Productos</span>
+              <svg class="nav-dropdown__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="productsDropdownMenu" class="nav-dropdown__menu" popover="auto">
+              <li><a href="#cat-mates" data-category-filter="Mates">Mates</a></li>
+              <li><a href="#cat-bombillas" data-category-filter="Bombillas">Bombillas</a></li>
+              <li><a href="#cat-materas" data-category-filter="Materas">Materas</a></li>
+              <li><a href="#cat-yerberas" data-category-filter="Yerberas">Yerberas</a></li>
+              <li><a href="#cat-termos" data-category-filter="Termos">Termos</a></li>
+              <li><a href="#cat-yerbas" data-category-filter="Yerbas">Yerbas</a></li>
+            </ul>
+          </li>
+          <li><a href="#nosotros">Nosotros</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Buscar productos">
+          <img src="./assets/5cd7a.svg" alt="" width="22" height="22">
+        </button>
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Abrir carrito de compras">
+          <img src="./assets/2ad3e.svg" alt="" width="22" height="22">
+          <span class="cart-btn__text-full" id="cartCountLabel">Carrito (0)</span>
+          <span class="cart-btn__badge-compact" id="cartCountCompact" aria-hidden="true">0</span>
+        </button>
+      </div>
+
+      <div class="header-separator" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- Menú lateral para celulares y tablets (Modern Web Guidance Navigation Drawer) -->
+  <dialog class="nav-drawer" id="mobileNavDrawer" aria-label="Menú de navegación">
+    <div class="nav-drawer__scroller">
+      <nav class="nav-drawer__sheet" aria-label="Secciones del sitio">
+        <div class="nav-drawer__header">
+          <span class="brand-logo">MATES JUAN</span>
+          <button type="button" class="dialog-close" id="drawerCloseBtn" aria-label="Cerrar menú" autofocus>✕</button>
+        </div>
+        <ul class="nav-drawer__list">
+          <li class="nav-drawer__group">
+            <button
+              type="button"
+              class="nav-drawer__subtrigger"
+              id="drawerProductsBtn"
+              aria-expanded="false"
+              aria-controls="drawerProductsList"
+            >
+              <span>Productos</span>
+              <svg class="nav-dropdown__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="drawerProductsList" class="nav-drawer__sublist" hidden>
+              <li><a href="#cat-mates" data-drawer-link>Mates</a></li>
+              <li><a href="#cat-bombillas" data-drawer-link>Bombillas</a></li>
+              <li><a href="#cat-materas" data-drawer-link>Materas</a></li>
+              <li><a href="#cat-yerberas" data-drawer-link>Yerberas</a></li>
+              <li><a href="#cat-termos" data-drawer-link>Termos</a></li>
+              <li><a href="#cat-yerbas" data-drawer-link>Yerbas</a></li>
+            </ul>
+          </li>
+          <li><a href="#mas-vendidos" data-drawer-link>Los más vendidos</a></li>
+          <li><a href="#nosotros" data-drawer-link>Sobre nosotros</a></li>
+          <li><a href="#contacto" data-drawer-link>Contacto y retiro</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <main>
+    <!-- Hero Carrusel con Banners Generados por Gemini -->
+    <section
+      class="hero-carousel hero-carousel--banners"
+      id="promos"
+      aria-roledescription="carousel"
+      aria-label="Promociones destacadas de Mates Juan"
+    >
+      <h1 class="visually-hidden">Mates Juan · Promociones y ofertas destacadas</h1>
+
+      <div class="hero-carousel__controls">
+        <button
+          type="button"
+          class="hero-carousel__arrow hero-carousel__arrow--prev"
+          data-direction="previous"
+          aria-label="Promoción anterior"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="hero-carousel__arrow hero-carousel__arrow--next"
+          data-direction="next"
+          aria-label="Siguiente promoción"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        class="hero-carousel__track"
+        id="heroCarouselTrack"
+        tabindex="0"
+        role="group"
+        aria-label="Diapositivas de promociones"
+      >
+        <!-- Slide 1: El Mejor Mate ¡Ahora en Oferta! -->
+        <div
+          class="hero-slide hero-slide--banner"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="1 de 3"
+          data-marker-name="Ir a promoción 1: El mejor mate en oferta"
+        >
+          <a
+            href="#mas-vendidos"
+            class="hero-slide__banner-link"
+            aria-label="Tradición y calidad: El mejor mate ahora en oferta, edición especial hasta 30% OFF. Ver más vendidos"
+          >
+            <img
+              src="./assets/gemini-hero-1.jpg"
+              alt="Tradición y calidad · El mejor mate ¡ahora en oferta! Edición especial con descuento hasta 30% OFF"
+              class="hero-slide__banner-img"
+              width="2720"
+              height="1530"
+              fetchpriority="high"
+            >
+          </a>
+        </div>
+
+        <!-- Slide 2: Portatermos Premium en Oferta -->
+        <div
+          class="hero-slide hero-slide--banner"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="2 de 3"
+          data-marker-name="Ir a promoción 2: Portatermos premium en oferta"
+        >
+          <a
+            href="#cat-materas"
+            class="hero-slide__banner-link"
+            data-open-category="Materas"
+            aria-label="Portatermos premium 100% cuero genuino en oferta hasta 30% OFF. Ver materas"
+          >
+            <img
+              src="./assets/gemini-hero-2.jpg"
+              alt="Portatermos premium · ¡El mejor del mercado en oferta! Precio promocional 100% cuero genuino hasta 30% OFF"
+              class="hero-slide__banner-img"
+              width="2720"
+              height="1530"
+              fetchpriority="low"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+        <!-- Slide 3: Las Mejores Yerbas del País -->
+        <div
+          class="hero-slide hero-slide--banner"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="3 de 3"
+          data-marker-name="Ir a promoción 3: Las mejores yerbas en oferta"
+        >
+          <a
+            href="#cat-yerbas"
+            class="hero-slide__banner-link"
+            data-open-category="Yerbas"
+            aria-label="Las mejores yerbas del país: súper ofertas exclusivas hasta 30% OFF. Ver yerbas"
+          >
+            <img
+              src="./assets/gemini-hero-3.jpg"
+              alt="Las mejores yerbas del país · ¡Súper ofertas exclusivas! Llevá tus marcas favoritas hasta 30% OFF"
+              class="hero-slide__banner-img"
+              width="2720"
+              height="1530"
+              fetchpriority="low"
+              loading="lazy"
+            >
+          </a>
+        </div>
+      </div>
+
+      <p class="visually-hidden" id="heroCarouselStatus" role="status" aria-live="polite"></p>
+      <nav class="hero-carousel__markers" id="heroCarouselMarkers" aria-label="Elegir promoción"></nav>
+    </section>
+
+    <!-- Categorías -->
+    <section class="categories" id="categorias" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <p class="eyebrow eyebrow--categories">Categorías</p>
+        <h2 id="categoriesHeading" class="section-title section-title--categories">
+          Encontrá tu próximo compañero
+        </h2>
+
+        <div class="categories__grid">
+          <article class="category-card" id="cat-mates">
+            <a href="#mas-vendidos" class="category-card__media" data-open-category="Mates" aria-label="Ver categoría Mates">
+              <img
+                src="./assets/20c34.png"
+                alt="Mate artesanal de cuero vacuno con virola y base de alpaca"
+                class="crop-img crop-img--cat-mates"
+                loading="lazy"
+              >
+            </a>
+            <h3 class="category-card__title">Mates</h3>
+            <p class="category-card__desc">Imperiales, torpedos, camioneros y algarrobo</p>
+            <a href="#mas-vendidos" class="category-card__link" data-open-category="Mates">
+              <span>Ver todo</span>
+              <img src="./assets/53eaf.svg" alt="" width="16" height="16">
+            </a>
+          </article>
+
+          <article class="category-card" id="cat-bombillas">
+            <a href="#mas-vendidos" class="category-card__media" data-open-category="Bombillas" aria-label="Ver categoría Bombillas">
+              <img
+                src="./assets/20c34.png"
+                alt="Bombillas artesanales de alpaca y acero sobre soporte de madera"
+                class="crop-img crop-img--cat-bombillas"
+                loading="lazy"
+              >
+            </a>
+            <h3 class="category-card__title">Bombillas</h3>
+            <p class="category-card__desc">Pico de loro, chata y resorte en alpaca o acero</p>
+            <a href="#mas-vendidos" class="category-card__link" data-open-category="Bombillas">
+              <span>Ver todo</span>
+              <img src="./assets/53eaf.svg" alt="" width="16" height="16">
+            </a>
+          </article>
+
+          <article class="category-card" id="cat-materas">
+            <a href="#mas-vendidos" class="category-card__media" data-open-category="Materas" aria-label="Ver categoría Materas">
+              <img
+                src="./assets/20c34.png"
+                alt="Canasta matera rígida de cuero vacuno marrón"
+                class="crop-img crop-img--cat-materas"
+                loading="lazy"
+              >
+            </a>
+            <h3 class="category-card__title">Materas</h3>
+            <p class="category-card__desc">Canastas rígidas y bolsos materos de cuero</p>
+            <a href="#mas-vendidos" class="category-card__link" data-open-category="Materas">
+              <span>Ver todo</span>
+              <img src="./assets/53eaf.svg" alt="" width="16" height="16">
+            </a>
+          </article>
+
+          <article class="category-card" id="cat-yerberas">
+            <a href="#mas-vendidos" class="category-card__media" data-open-category="Yerberas" aria-label="Ver categoría Yerberas">
+              <img
+                src="./assets/20c34.png"
+                alt="Porta yerba de cuero gamuzado marrón"
+                class="crop-img crop-img--cat-yerberas"
+                loading="lazy"
+              >
+            </a>
+            <h3 class="category-card__title">Yerberas</h3>
+            <p class="category-card__desc">Porta yerba de cuero, despolvilladores y latas</p>
+            <a href="#mas-vendidos" class="category-card__link" data-open-category="Yerberas">
+              <span>Ver todo</span>
+              <img src="./assets/53eaf.svg" alt="" width="16" height="16">
+            </a>
+          </article>
+
+          <article class="category-card" id="cat-termos">
+            <a href="#mas-vendidos" class="category-card__media" data-open-category="Termos" aria-label="Ver categoría Termos">
+              <img
+                src="./assets/20c34.png"
+                alt="Termo de acero inoxidable negro mate con pico cebador"
+                class="crop-img crop-img--cat-termos"
+                loading="lazy"
+              >
+            </a>
+            <h3 class="category-card__title">Termos</h3>
+            <p class="category-card__desc">Acero térmico doble capa y pico cebador preciso</p>
+            <a href="#mas-vendidos" class="category-card__link" data-open-category="Termos">
+              <span>Ver todo</span>
+              <img src="./assets/53eaf.svg" alt="" width="16" height="16">
+            </a>
+          </article>
+
+          <article class="category-card" id="cat-yerbas">
+            <a href="#mas-vendidos" class="category-card__media" data-open-category="Yerbas" aria-label="Ver categoría Yerbas">
+              <img
+                src="./assets/20c34.png"
+                alt="Paquete de yerba mate uruguaya tradicional de 1 kilo"
+                class="crop-img crop-img--cat-yerbas"
+                loading="lazy"
+              >
+            </a>
+            <h3 class="category-card__title">Yerbas</h3>
+            <p class="category-card__desc">Molienda uruguaya, despalada y estacionamiento natural</p>
+            <a href="#mas-vendidos" class="category-card__link" data-open-category="Yerbas">
+              <span>Ver todo</span>
+              <img src="./assets/53eaf.svg" alt="" width="16" height="16">
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre nosotros -->
+    <section class="about" id="nosotros" aria-labelledby="aboutHeading">
+      <div class="container about__inner">
+        <div class="about__collage">
+          <div class="about__photo about__photo--wide">
+            <img
+              src="./assets/93a59.png"
+              alt="Colección de mates artesanales de calabaza y cuero"
+              class="crop-img crop-img--about-wide"
+              loading="lazy"
+            >
+          </div>
+          <div class="about__photo about__photo--small">
+            <img
+              src="./assets/93a59.png"
+              alt="Nuestro local con estantería completa de productos materos"
+              class="crop-img crop-img--about-local"
+              loading="lazy"
+            >
+          </div>
+          <div class="about__photo about__photo--small">
+            <img
+              src="./assets/93a59.png"
+              alt="Equipo matero completo con matera de cuero y yerba"
+              class="crop-img crop-img--about-equipo"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <div class="about__content">
+          <p class="eyebrow eyebrow--about">SOBRE NOSOTROS</p>
+          <h2 id="aboutHeading" class="about__title">
+            <span>Una costumbre</span>
+            <span>bien nuestra.</span>
+          </h2>
+          <p class="about__paragraph">
+            Mates Juan nació de una costumbre bien nuestra: calentar el agua temprano, preparar el mate sin apuro y valorar un equipo noble que acompañe cebada tras cebada.
+          </p>
+          <p class="about__paragraph">
+            Reunimos en un solo lugar mates de calabaza de buen espesor, bombillas de alpaca, termos térmicos, materas de cuero y las yerbas más buscadas, revisando cada pieza una por una antes de que salga para tu casa. Nos distingue el ojo puesto en las terminaciones y un asesoramiento cercano para que elijas tu compañero ideal o un regalo inolvidable.
+          </p>
+          <a href="#contacto" class="btn btn--primary btn--about">Conocé más</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Los más vendidos -->
+    <section class="bestsellers" id="mas-vendidos" aria-labelledby="bestsellersHeading">
+      <div class="container">
+        <h2 id="bestsellersHeading" class="section-title section-title--bestsellers">
+          Los más vendidos
+        </h2>
+
+        <div class="products-grid">
+          <article class="product-card" data-product-id="mate-imperial">
+            <div class="product-card__media">
+              <img
+                src="./assets/ed4d8.png"
+                alt="Mate Imperial Guarda Pampa"
+                class="crop-img crop-img--prod-1"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quick-add" data-add-to-cart="mate-imperial">
+                Agregar al carrito
+              </button>
+            </div>
+            <h3 class="product-card__title">Mate Imperial Guarda Pampa</h3>
+            <p class="product-card__desc">Calabaza gruesa, cuero vacuno repujado y virola de alpaca</p>
+            <div class="product-card__prices">
+              <span class="product-card__price">$48.900</span>
+              <s class="product-card__old-price">$57.500</s>
+            </div>
+            <button type="button" class="product-card__mobile-add" data-add-to-cart="mate-imperial">
+              Agregar al carrito
+            </button>
+          </article>
+
+          <article class="product-card" data-product-id="mate-torpedo">
+            <div class="product-card__media">
+              <img
+                src="./assets/ed4d8.png"
+                alt="Mate Torpedo Cuero Vacuno"
+                class="crop-img crop-img--prod-2"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quick-add" data-add-to-cart="mate-torpedo">
+                Agregar al carrito
+              </button>
+            </div>
+            <h3 class="product-card__title">Mate Torpedo Cuero Vacuno</h3>
+            <p class="product-card__desc">Vaqueta legítima marrón y virola de alpaca cincelada</p>
+            <div class="product-card__prices">
+              <span class="product-card__price">$42.500</span>
+              <s class="product-card__old-price">$49.900</s>
+            </div>
+            <button type="button" class="product-card__mobile-add" data-add-to-cart="mate-torpedo">
+              Agregar al carrito
+            </button>
+          </article>
+
+          <article class="product-card" data-product-id="bombilla-pico-loro">
+            <div class="product-card__media">
+              <img
+                src="./assets/ed4d8.png"
+                alt="Bombilla Pico de Loro Alpaca"
+                class="crop-img crop-img--prod-3"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quick-add" data-add-to-cart="bombilla-pico-loro">
+                Agregar al carrito
+              </button>
+            </div>
+            <h3 class="product-card__title">Bombilla Pico de Loro Alpaca</h3>
+            <p class="product-card__desc">Alpaca maciza con filtro cuchara y boquilla en bronce</p>
+            <div class="product-card__prices">
+              <span class="product-card__price">$24.900</span>
+              <s class="product-card__old-price">$29.500</s>
+            </div>
+            <button type="button" class="product-card__mobile-add" data-add-to-cart="bombilla-pico-loro">
+              Agregar al carrito
+            </button>
+          </article>
+
+          <article class="product-card" data-product-id="box-regalo">
+            <div class="product-card__media">
+              <img
+                src="./assets/ed4d8.png"
+                alt="Box de Regalo Matero Completo"
+                class="crop-img crop-img--prod-4"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quick-add" data-add-to-cart="box-regalo">
+                Agregar al carrito
+              </button>
+            </div>
+            <h3 class="product-card__title">Box de Regalo Matero Completo</h3>
+            <p class="product-card__desc">Estuche rígido satinado con mate, bombilla y termo 1 L</p>
+            <div class="product-card__prices">
+              <span class="product-card__price">$94.900</span>
+              <s class="product-card__old-price">$112.000</s>
+            </div>
+            <button type="button" class="product-card__mobile-add" data-add-to-cart="box-regalo">
+              Agregar al carrito
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beneficios de compra -->
+    <section class="benefits" id="beneficios" aria-labelledby="benefitsHeading">
+      <div class="benefits__inner">
+        <div class="benefits__media">
+          <img
+            src="./assets/2ce33.png"
+            alt="Preparación y cuidado artesanal de cada pedido en Mates Juan"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="benefits__content">
+          <h2 id="benefitsHeading" class="benefits__title">Comprá con tranquilidad</h2>
+
+          <div class="benefit-item">
+            <h3 class="benefit-item__title">Envíos a todo el país</h3>
+            <p class="benefit-item__desc">
+              Despachamos en 24 hs hábiles por Correo Argentino y Andreani. Envío sin cargo en compras superiores a $65.000.
+            </p>
+          </div>
+
+          <div class="benefit-divider" aria-hidden="true"></div>
+
+          <div class="benefit-item">
+            <h3 class="benefit-item__title">Cuotas sin interés</h3>
+            <p class="benefit-item__desc">
+              3 y 6 cuotas sin interés con todas las tarjetas bancarias o 15% de descuento abonando por transferencia.
+            </p>
+          </div>
+
+          <div class="benefit-divider" aria-hidden="true"></div>
+
+          <div class="benefit-item">
+            <h3 class="benefit-item__title">Medios de pago</h3>
+            <p class="benefit-item__desc">
+              Visa, Mastercard, Amex y Cabal (3 y 6 cuotas sin interés), Mercado Pago, MODO con QR y transferencia bancaria (15% OFF directo).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer" id="contacto">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="footer-col__heading">CONTACTO</h2>
+          <ul class="footer-list">
+            <li>
+              <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+              </svg>
+              <span>WhatsApp: <a href="https://wa.me/5491158423910" target="_blank" rel="noopener noreferrer">+54 9 11 5842-3910</a></span>
+            </li>
+            <li>
+              <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <a href="mailto:hola@matesjuan.com.ar">hola@matesjuan.com.ar</a>
+            </li>
+            <li>
+              <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Punto de retiro: Av. Córdoba 4820,<br>Palermo, CABA</span>
+            </li>
+            <li>
+              <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Lun a Sáb de 10:00 a 19:00 hs</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__heading">REDES</h2>
+          <ul class="footer-list footer-list--social">
+            <li>
+              <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram · @matesjuan.ar</a>
+            </li>
+            <li>
+              <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+              </svg>
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok · @matesjuan</a>
+            </li>
+            <li>
+              <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook · /matesjuanoficial</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Mates Juan · Equipos materos, termos y yerbas.</p>
+        <p>Envíos a toda la Argentina</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Buscador y Catálogo -->
+  <dialog class="modal-dialog search-dialog" id="searchDialog" closedby="any" aria-labelledby="searchDialogTitle">
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <h2 id="searchDialogTitle" class="dialog-title">Buscar en Mates Juan</h2>
+        <button type="button" class="dialog-close" data-close-dialog="searchDialog" aria-label="Cerrar buscador">✕</button>
+      </div>
+
+      <div class="search-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscá mates, bombillas, termos, yerbas..."
+          autocomplete="off"
+        >
+        <div class="filter-pills" id="categoryPills" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="filter-pill is-active" data-pill="Todos">Todos</button>
+          <button type="button" class="filter-pill" data-pill="Mates">Mates</button>
+          <button type="button" class="filter-pill" data-pill="Bombillas">Bombillas</button>
+          <button type="button" class="filter-pill" data-pill="Materas">Materas</button>
+          <button type="button" class="filter-pill" data-pill="Yerberas">Yerberas</button>
+          <button type="button" class="filter-pill" data-pill="Termos">Termos</button>
+          <button type="button" class="filter-pill" data-pill="Yerbas">Yerbas</button>
+        </div>
+      </div>
+
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- Drawer Carrito -->
+  <dialog class="modal-dialog cart-dialog" id="cartDialog" closedby="any" aria-labelledby="cartDialogTitle">
+    <div class="cart-panel">
+      <div class="dialog-header">
+        <h2 id="cartDialogTitle" class="dialog-title">Tu carrito</h2>
+        <button type="button" class="dialog-close" data-close-dialog="cartDialog" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="cart-shipping-bar" id="cartShippingBar">
+        Te faltan <strong>$65.000</strong> para tener envío gratis.
+      </div>
+
+      <div class="cart-items" id="cartItemsContainer"></div>
+
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <div class="cart-summary-row cart-summary-row--transfer">
+          <span>Con transferencia (15% OFF)</span>
+          <strong id="cartTransferTotal">$0</strong>
+        </div>
+        <a
+          href="https://wa.me/5491158423910"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary cart-checkout-btn"
+          id="whatsappCheckoutBtn"
+        >
+          Finalizar pedido por WhatsApp
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
